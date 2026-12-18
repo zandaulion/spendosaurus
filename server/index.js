@@ -336,7 +336,8 @@ app.use(express.static(webDir, {
 }));
 
 // Fallback to index.html for SPA routing
-app.get('*', (req, res) => {
+// Express 5 (path-to-regexp 8) rejects a bare '*'; the braces keep '/' matched too.
+app.get('/{*splat}', (req, res) => {
   if (req.path.startsWith('/api/')) {
     return res.status(404).json({ error: 'Endpoint not found' });
   }
