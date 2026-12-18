@@ -23,3 +23,6 @@ npm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+# Scratch data the tests create and remove
+data_test_*/
